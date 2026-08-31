@@ -20,6 +20,7 @@ const NAV_BY_ROLE = {
     { to: '/admin/users', label: 'People' },
     { to: '/admin/categories', label: 'Categories' },
     { to: '/admin/audit-logs', label: 'Audit Logs' },
+    { to: '/admin/security', label: 'Security' },
     { to: '/admin/analytics', label: 'Analytics' },
   ],
   staff: [{ to: '/staff', label: 'My queue' }],

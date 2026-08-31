@@ -64,6 +64,7 @@ export default function CommandPalette({ open, onClose, onOpenQr }) {
         { id: 'admin-users', label: 'Manage People & Staff', icon: '👥', path: '/admin/users', group: 'Navigation' },
         { id: 'admin-categories', label: 'Category & SLA Management', icon: '📂', path: '/admin/categories', group: 'Navigation' },
         { id: 'admin-audit', label: 'Security & Audit Logs', icon: '🛡️', path: '/admin/audit-logs', group: 'Navigation' },
+        { id: 'admin-security', label: 'Security & Access Control Hub', icon: '🔒', path: '/admin/security', group: 'Navigation' },
         { id: 'admin-analytics', label: 'Analytics & SLA Compliance', icon: '📈', path: '/admin/analytics', group: 'Navigation' }
       );
     } else if (user.role === 'staff') {

@@ -321,72 +321,39 @@ export default function CreateComplaint() {
           </section>
         </div>
 
-        {/* Priority + submit stay visible beside the form on wide screens. */}
+        {/* Submit action & helpful tips */}
         <div className="space-y-4">
           <section className="card card-pad">
-            <h2 className="text-sm font-semibold">How urgent?</h2>
+            <h2 className="text-sm font-semibold">Submit report</h2>
             <p className="mt-0.5 text-xs text-[color:var(--text-muted)]">
-              {chosenCategory
-                ? `${chosenCategory.name} defaults to ${priorityLabel(chosenCategory.defaultPriority)}.`
-                : 'Set once you have picked a category.'}
+              An admin will review and assign your complaint to the right technician immediately.
             </p>
 
-            <div className="mt-3 space-y-1.5">
-              {PRIORITY_ORDER.map((p) => {
-                const active = effectivePriority === p;
-                return (
-                  <label
-                    key={p}
-                    className="flex cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2"
-                    style={{
-                      borderColor: active ? 'var(--accent)' : 'var(--hairline)',
-                      background: active ? 'var(--accent-wash)' : 'transparent',
-                    }}
-                  >
-                    <input
-                      type="radio"
-                      name="priority"
-                      value={p}
-                      checked={active}
-                      onChange={() => setForm({ ...form, priority: p })}
-                      style={{ accentColor: 'var(--accent)' }}
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="h-2.5 w-2.5 flex-none rounded-full"
-                      style={{ background: `var(--ordinal-${PRIORITY_META[p].ordinal})` }}
-                    />
-                    <span className="min-w-0">
-                      <span className="block text-sm font-medium">{PRIORITY_META[p].label}</span>
-                      <span className="block text-xs text-[color:var(--text-muted)]">
-                        {PRIORITY_META[p].hint}
-                      </span>
-                    </span>
-                  </label>
-                );
-              })}
+            {error ? <p className="field-error my-3">{error}</p> : null}
+
+            <div className="mt-4 space-y-2">
+              <button type="submit" className="btn btn-primary w-full" disabled={busy}>
+                {busy ? <Spinner size={14} /> : null}
+                Submit complaint
+              </button>
+              <button
+                type="button"
+                className="btn btn-ghost w-full"
+                onClick={() => navigate(-1)}
+                disabled={busy}
+              >
+                Cancel
+              </button>
             </div>
-          </section>
 
-          <section className="card card-pad">
-            {error ? <p className="field-error mb-3">{error}</p> : null}
-
-            <button type="submit" className="btn btn-primary w-full" disabled={busy}>
-              {busy ? <Spinner size={14} /> : null}
-              Submit complaint
-            </button>
-            <button
-              type="button"
-              className="btn btn-ghost mt-2 w-full"
-              onClick={() => navigate(-1)}
-              disabled={busy}
-            >
-              Cancel
-            </button>
-
-            <p className="mt-3 text-xs text-[color:var(--text-muted)]">
-              You'll get a ticket number and a notification each time it moves.
-            </p>
+            <div className="mt-4 border-t border-[color:var(--hairline)] pt-3 text-xs text-[color:var(--text-muted)] space-y-1.5">
+              <p className="flex items-center gap-1.5">
+                <span>⏱️</span> Priority & SLA are automatically assigned based on category.
+              </p>
+              <p className="flex items-center gap-1.5">
+                <span>🔔</span> You'll receive real-time updates as staff resolves it.
+              </p>
+            </div>
           </section>
         </div>
       </form>

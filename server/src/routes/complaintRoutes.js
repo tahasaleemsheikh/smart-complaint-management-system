@@ -8,9 +8,9 @@ const {
   updateStatus,
   deleteComplaint,
 } = require('../controllers/complaintController');
-const { protect, requireRole } = require('../middleware/auth');
-const { upload } = require('../middleware/upload');
-const { ROLES } = require('../utils/constants');
+const { protect } = require('../middleware/auth');
+const { requirePermission } = require('../middleware/permissions');
+const { upload, verifyUploadedImage } = require('../middleware/upload');
 const commentRoutes = require('./commentRoutes');
 
 const router = express.Router();
@@ -21,15 +21,15 @@ router.use(protect);
 router
   .route('/')
   .get(getComplaints) // role-scoped inside the controller
-  .post(upload.single('image'), createComplaint);
+  .post(upload.single('image'), verifyUploadedImage, createComplaint);
 
 router
   .route('/:id')
   .get(getComplaint)
   .put(updateComplaint)
-  .delete(requireRole(ROLES.ADMIN), deleteComplaint);
+  .delete(requirePermission('complaints:delete'), deleteComplaint);
 
-router.put('/:id/assign', requireRole(ROLES.ADMIN), assignComplaint);
+router.put('/:id/assign', requirePermission('complaints:assign'), assignComplaint);
 
 // Staff move work forward, users close or reopen — the state machine decides
 // which of those is legal, so both roles share one endpoint.

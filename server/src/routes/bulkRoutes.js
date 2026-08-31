@@ -1,7 +1,13 @@
 const express = require('express');
 const { bulkAssign, bulkUpdateStatus, bulkUpdatePriority } = require('../controllers/bulkOperationsController');
-const { protect, requireRole } = require('../middleware/auth');
-const { ROLES } = require('../utils/constants');
+const { protect } = require('../middleware/auth');
+const { requirePermission } = require('../middleware/permissions');
+const {
+  validateRequest,
+  bulkAssignSchema,
+  bulkStatusSchema,
+  bulkPrioritySchema,
+} = require('../middleware/validate');
 const { apiLimiter } = require('../middleware/rateLimiter');
 
 const router = express.Router();
@@ -11,17 +17,27 @@ router.use(protect);
 router.use(apiLimiter);
 
 // Bulk assign — admin only
-router.put('/assign', requireRole(ROLES.ADMIN), bulkAssign);
+router.put(
+  '/assign',
+  requirePermission('complaints:bulk'),
+  validateRequest({ body: bulkAssignSchema }),
+  bulkAssign
+);
 
 // Bulk update status — staff and admin
-router.put('/status', (req, res, next) => {
-  if (![ROLES.STAFF, ROLES.ADMIN].includes(req.user.role)) {
-    return res.status(403).json({ success: false, message: 'Forbidden' });
-  }
-  next();
-}, bulkUpdateStatus);
+router.put(
+  '/status',
+  requirePermission('complaints:update_status'),
+  validateRequest({ body: bulkStatusSchema }),
+  bulkUpdateStatus
+);
 
 // Bulk update priority — admin only
-router.put('/priority', requireRole(ROLES.ADMIN), bulkUpdatePriority);
+router.put(
+  '/priority',
+  requirePermission('complaints:bulk'),
+  validateRequest({ body: bulkPrioritySchema }),
+  bulkUpdatePriority
+);
 
 module.exports = router;

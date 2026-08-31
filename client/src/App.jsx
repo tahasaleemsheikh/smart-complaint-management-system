@@ -22,6 +22,7 @@ import ManageUsers from './pages/admin/ManageUsers';
 import ManageCategories from './pages/admin/ManageCategories';
 import ManageAuditLogs from './pages/admin/ManageAuditLogs';
 import Analytics from './pages/admin/Analytics';
+import SecurityDashboard from './pages/admin/SecurityDashboard';
 
 import StaffDashboard from './pages/staff/StaffDashboard';
 
@@ -60,6 +61,7 @@ export default function App() {
               <Route path="/admin/users" element={<ManageUsers />} />
               <Route path="/admin/categories" element={<ManageCategories />} />
               <Route path="/admin/audit-logs" element={<ManageAuditLogs />} />
+              <Route path="/admin/security" element={<SecurityDashboard />} />
               <Route path="/admin/analytics" element={<Analytics />} />
             </Route>
 

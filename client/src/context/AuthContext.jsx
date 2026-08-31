@@ -18,7 +18,7 @@ export function AuthProvider({ children }) {
   // Only "loading" when there is a stored token still to be revalidated.
   const [loading, setLoading] = useState(() => Boolean(localStorage.getItem('token')));
 
-  const persist = useCallback((nextUser, nextToken) => {
+  const persist = useCallback((nextUser, nextToken, nextRefreshToken) => {
     setUser(nextUser);
     if (nextToken !== undefined) setToken(nextToken);
 
@@ -27,10 +27,18 @@ export function AuthProvider({ children }) {
 
     if (nextToken) localStorage.setItem('token', nextToken);
     else if (nextToken === null) localStorage.removeItem('token');
+
+    if (nextRefreshToken) localStorage.setItem('refreshToken', nextRefreshToken);
+    else if (nextRefreshToken === null) localStorage.removeItem('refreshToken');
   }, []);
 
-  const logout = useCallback(() => {
+  const logout = useCallback(async () => {
+    const refreshToken = localStorage.getItem('refreshToken');
+    if (refreshToken) {
+      api.post('/auth/logout', { refreshToken }).catch(() => {});
+    }
     localStorage.removeItem('token');
+    localStorage.removeItem('refreshToken');
     localStorage.removeItem('user');
     setUser(null);
     setToken(null);
@@ -72,7 +80,7 @@ export function AuthProvider({ children }) {
   const login = useCallback(
     async (email, password) => {
       const { data } = await api.post('/auth/login', { email, password });
-      persist(data.data.user, data.data.token);
+      persist(data.data.user, data.data.token, data.data.refreshToken);
       return data.data.user;
     },
     [persist]
@@ -81,7 +89,7 @@ export function AuthProvider({ children }) {
   const register = useCallback(
     async (payload) => {
       const { data } = await api.post('/auth/register', payload);
-      persist(data.data.user, data.data.token);
+      persist(data.data.user, data.data.token, data.data.refreshToken);
       return data.data.user;
     },
     [persist]

@@ -1,0 +1,31 @@
+# dependencies
+node_modules/
+
+# environment
+.env
+.env.local
+.env.*.local
+
+# uploaded complaint images (keep the folder, not the files)
+server/uploads/*
+!server/uploads/.gitkeep
+
+# build output
+client/dist/
+build/
+
+# logs
+*.log
+npm-debug.log*
+logs/
+
+# editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# misc
+coverage/
+.cache/

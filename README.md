@@ -198,13 +198,3 @@ npm test
 
 ---
 
-## 💼 Resume / CV Talking Points
-
-Use these bullet points for your software engineering resume:
-
-- **Smart Complaint & Maintenance Platform (MERN, WebSockets, Docker):**
-  - Architected a production-oriented facility maintenance management platform with React 19, Node.js, Express, MongoDB, and Socket.io.
-  - Implemented an automated SLA calculation and escalation background daemon that monitors resolution deadlines and triggers multi-channel alerts.
-  - Fortified application with an enterprise security suite featuring JWT refresh-token rotation, token reuse detection, brute-force account lockout, Zod schema validation, Helmet headers, and disk-level magic-byte file inspection.
-  - Built a real-time smart assistant for automated category scoring and urgent safety hazard detection, alongside a global `Ctrl+K` command palette and QR door placard generator.
-  - Authored a comprehensive automated test suite (36 tests) and configured GitHub Actions CI/CD workflows for automated test validation and Docker containerization.
